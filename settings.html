@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Solar Sync - Plant Settings</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="solo">
+        <svg width="0" height="0" style="position:absolute">
+            <radialGradient id="gl">
+                <stop stop-color="#fff2b0"/>
+                <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+            </radialGradient>
+        </svg>
+        <input type="checkbox" id="th" aria-label="Light theme">
+        <div class="app">
+
+            <!-- Top bar and menu -->
+            <header>
+                <div class="brand">
+                    <i>☀</i>
+                    Solar Sync
+                </div>
+                <span class="live">● Demo mode</span>
+                <nav>
+                    <a href="index.html">Overview</a>
+                    <a href="topology.html">Live Topology</a>
+                    <a href="analytics.html">Report Analytics</a>
+                    <a href="devices.html">Connected Devices</a>
+                    <a href="settings.html" aria-current="page">Plant Settings</a>
+                    <a href="export.html">Export &amp; Reports</a>
+                </nav>
+                <label for="th" class="theme"></label>
+                <details>
+                    <summary aria-label="Search">⌕</summary>
+                    <p>Press Ctrl+F to search.</p>
+                </details>
+                <details>
+                    <summary aria-label="Alerts">♢</summary>
+                    <p>No active alerts.</p>
+                </details>
+                <details>
+                    <summary aria-label="User">◉</summary>
+                    <p>Demo user</p>
+                </details>
+            </header>
+
+            <!-- Page content -->
+            <main>
+
+                <!-- Settings switches -->
+                <section class="pg card wide set">
+                    <h2>Plant Settings</h2>
+                    <p>Solar Sync sample plant, UTC+05:00</p>
+                    <label class="opt">
+                        Low battery alert
+                        <input type="checkbox" checked>
+                        <i></i>
+                    </label>
+                    <label class="opt">
+                        Grid outage alert
+                        <input type="checkbox" checked>
+                        <i></i>
+                    </label>
+                    <label class="opt">
+                        Daily summary
+                        <input type="checkbox">
+                        <i></i>
+                    </label>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>

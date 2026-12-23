@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Solar Sync - Overview</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="ov">
+        <svg width="0" height="0" style="position:absolute">
+            <radialGradient id="gl">
+                <stop stop-color="#fff2b0"/>
+                <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+            </radialGradient>
+        </svg>
+        <input type="checkbox" id="th" aria-label="Light theme">
+        <div class="app">
+
+            <!-- Top bar and menu -->
+            <header>
+                <div class="brand">
+                    <i>☀</i>
+                    Solar Sync
+                </div>
+                <span class="live">● Demo mode</span>
+                <nav>
+                    <a href="index.html" aria-current="page">Overview</a>
+                    <a href="topology.html">Live Topology</a>
+                    <a href="analytics.html">Report Analytics</a>
+                    <a href="devices.html">Connected Devices</a>
+                    <a href="settings.html">Plant Settings</a>
+                    <a href="export.html">Export &amp; Reports</a>
+                </nav>
+                <label for="th" class="theme"></label>
+                <details>
+                    <summary aria-label="Search">⌕</summary>
+                    <p>Press Ctrl+F to search.</p>
+                </details>
+                <details>
+                    <summary aria-label="Alerts">♢</summary>
+                    <p>No active alerts.</p>
+                </details>
+                <details>
+                    <summary aria-label="User">◉</summary>
+                    <p>Demo user</p>
+                </details>
+            </header>
+
+            <!-- Page content -->
+            <main>
+
+                <!-- Solar system drawing (no need to read the numbers) -->
+                <section class="pg stage card">
+                    <h2>Live Topology</h2>
+                    <svg class="scene" viewBox="100 180 750 450">
+                        <g id="scene">
+                            <g stroke="#ffffff0d" fill="none">
+                                <path d="M-200 630l300-160M-200 470l300 160"/>
+                                <path d="M-140 630l300-160M-140 470l300 160"/>
+                                <path d="M-80 630l300-160M-80 470l300 160"/>
+                                <path d="M-20 630l300-160M-20 470l300 160"/>
+                                <path d="M40 630l300-160M40 470l300 160"/>
+                                <path d="M100 630l300-160M100 470l300 160"/>
+                                <path d="M160 630l300-160M160 470l300 160"/>
+                                <path d="M220 630l300-160M220 470l300 160"/>
+                                <path d="M280 630l300-160M280 470l300 160"/>
+                                <path d="M340 630l300-160M340 470l300 160"/>
+                                <path d="M400 630l300-160M400 470l300 160"/>
+                                <path d="M460 630l300-160M460 470l300 160"/>
+                                <path d="M520 630l300-160M520 470l300 160"/>
+                                <path d="M580 630l300-160M580 470l300 160"/>
+                                <path d="M640 630l300-160M640 470l300 160"/>
+                                <path d="M700 630l300-160M700 470l300 160"/>
+                                <path d="M760 630l300-160M760 470l300 160"/>
+                                <path d="M820 630l300-160M820 470l300 160"/>
+                            </g>
+                            <g class="fl f-pv" style="color:#ffb020">
+                                <path class="base" d="M335 340V385L425 436Q443 443 443 426"/>
+                                <path class="dash" d="M335 340V385L425 436Q443 443 443 426"/>
+                                <circle class="go" r="5" style="offset-path:path('M335 340V385L425 436Q443 443 443 426');animation-delay:-0s"/>
+                                <circle class="go" r="5" style="offset-path:path('M335 340V385L425 436Q443 443 443 426');animation-delay:-1s"/>
+                                <circle class="go" r="5" style="offset-path:path('M335 340V385L425 436Q443 443 443 426');animation-delay:-2s"/>
+                            </g>
+                            <g class="fl f-ba" style="color:#3ddc84">
+                                <path class="base" d="M450 428V460L340 524"/>
+                                <path class="dash" d="M450 428V460L340 524"/>
+                                <circle class="go" r="5" style="offset-path:path('M450 428V460L340 524');animation-delay:-0s"/>
+                                <circle class="go" r="5" style="offset-path:path('M450 428V460L340 524');animation-delay:-1s"/>
+                                <circle class="go" r="5" style="offset-path:path('M450 428V460L340 524');animation-delay:-2s"/>
+                            </g>
+                            <g class="fl f-gr" style="color:#a982ff">
+                                <path class="base" d="M483 410V440Q488 448 502 441L640 378"/>
+                                <path class="dash" d="M483 410V440Q488 448 502 441L640 378"/>
+                                <circle class="go" r="5" style="offset-path:path('M483 410V440Q488 448 502 441L640 378');animation-delay:-0s"/>
+                                <circle class="go" r="5" style="offset-path:path('M483 410V440Q488 448 502 441L640 378');animation-delay:-1s"/>
+                                <circle class="go" r="5" style="offset-path:path('M483 410V440Q488 448 502 441L640 378');animation-delay:-2s"/>
+                            </g>
+                            <g class="fl f-ld" style="color:#38d6ff">
+                                <path class="base" d="M465 424V462L532 496Q552 508 530 516L472 540Q452 552 474 562L528 584Q544 590 558 583L605 560"/>
+                                <path class="dash" d="M465 424V462L532 496Q552 508 530 516L472 540Q452 552 474 562L528 584Q544 590 558 583L605 560"/>
+                                <circle class="go" r="5" style="offset-path:path('M465 424V462L532 496Q552 508 530 516L472 540Q452 552 474 562L528 584Q544 590 558 583L605 560');animation-delay:-0s"/>
+                                <circle class="go" r="5" style="offset-path:path('M465 424V462L532 496Q552 508 530 516L472 540Q452 552 474 562L528 584Q544 590 558 583L605 560');animation-delay:-1s"/>
+                                <circle class="go" r="5" style="offset-path:path('M465 424V462L532 496Q552 508 530 516L472 540Q452 552 474 562L528 584Q544 590 558 583L605 560');animation-delay:-2s"/>
+                            </g>
+                            <g class="nd n-pv" tabindex="0">
+                                <path d="M199 310 262 357V420L199 378Z" fill="#2b313c" />
+                                <path d="M262 357 395 308V370L262 420Z" fill="#3a4150" />
+                                <path d="M181 277 341 207 420 298 262 357Z" fill="#8d96a6" />
+                                <path d="M190 277 339 213 408 296 262 349Z" fill="#1c3566" />
+                                <path stroke="#7ea2e8" d="M215 266L286 340"/>
+                                <path stroke="#7ea2e8" d="M240 256L311 331"/>
+                                <path stroke="#7ea2e8" d="M264 245L335 322"/>
+                                <path stroke="#7ea2e8" d="M289 234L359 314"/>
+                                <path stroke="#7ea2e8" d="M314 224L384 305"/>
+                                <path stroke="#7ea2e8" d="M226 313L374 254"/>
+                                <circle class="glint" cx="355" cy="248" r="16" fill="url(#gl)"/>
+                                <path d="M218 362 232 372V392L218 384Z" fill="#ffc861" class="win"/>
+                                <g class="tag">
+                                    <rect x="385" y="200" width="100" height="26" rx="6" fill="#0f141d" stroke="#ffb020"/>
+                                    <text x="395" y="218">Solar: 4,820 W</text>
+                                </g>
+                            </g>
+                            <g class="nd n-ld" tabindex="0">
+                                <path d="M575 543 690 490 790 545 680 600Z" fill="#3b4352" />
+                                <path d="M598 495 665 520V578L598 548Z" fill="#c9ced8" />
+                                <path d="M665 520 765 490V545L665 578Z" fill="#9fa7b5" />
+                                <path d="M598 497 636 450 665 520Z" fill="#dde1e8" />
+                                <path d="M636 450 720 438 775 492 665 522Z" fill="#414a5b" />
+                                <path d="M650 465 678 461 697 505 668 512Z" fill="#25478a" />
+                                <path d="M700 457 728 453 750 489 722 496Z" fill="#25478a" />
+                                <path d="M606 508 620 512V534L606 529Z" fill="#ffd37a" class="win"/>
+                                <path d="M640 535 654 539V561L640 556Z" fill="#ffd37a" class="win"/>
+                                <path d="M675 533 689 537V559L675 554Z" fill="#ffd37a" class="win"/>
+                                <path d="M697 527 711 531V553L697 548Z" fill="#ffd37a" class="win"/>
+                                <path d="M728 514 757 505V547L728 556Z" fill="#4a5262" />
+                                <g class="tag">
+                                    <rect x="708" y="594" width="134" height="26" rx="6" fill="#0f141d" stroke="#38d6ff"/>
+                                    <text x="718" y="612">Home: 1,470 W</text>
+                                </g>
+                            </g>
+                            <g class="nd n-gr" tabindex="0">
+                                <path d="M615 375 658 355 702 372 658 394Z" fill="#4a5262" />
+                                <path fill="none" stroke="#aab3c5" stroke-width="2.5" d="M630 374L652 197H664L688 374M620 232H698L664 215M620 232L652 215M622 262H695L667 245M622 262L649 245M646 250L674 290L638 315L682 345L630 374M670 250L642 290L678 315L634 345L688 374"/>
+                                <path class="hv" d="M698 232Q760 227 845 187M620 232Q580 267 520 292"/>
+                                <path class="hv" d="M698 262Q760 257 845 217M620 262Q580 297 520 322"/>
+                                <g class="tag">
+                                    <rect x="704" y="329" width="120" height="42" rx="6" fill="#0f141d" stroke="#a982ff"/>
+                                    <text x="714" y="347">Grid: 1,200 W</text>
+                                    <text class="s" x="714" y="363">Feeding in</text>
+                                </g>
+                            </g>
+                            <g class="nd n-ba" tabindex="0">
+                                <path d="M227 498 290 522V588L227 563Z" fill="#8c95a3" />
+                                <path d="M290 522 340 492V556L290 588Z" fill="#59616f" />
+                                <path d="M227 498 278 470 340 492 290 522Z" fill="#b9c1cc" />
+                                <path d="M297 523.0 307 517.0V568.0L297 574.0Z" fill="#10251d" />
+                                <path class="cell" style="animation-delay:0.0s" fill="#3ddc84" d="M299 537.0l6 -4V567.0l-6 4Z"/>
+                                <path d="M311 514.5 321 508.5V559.5L311 565.5Z" fill="#10251d" />
+                                <path class="cell" style="animation-delay:0.3s" fill="#3ddc84" d="M313 528.5l6 -4V558.5l-6 4Z"/>
+                                <path d="M325 506.0 335 500.0V551.0L325 557.0Z" fill="#10251d" />
+                                <path class="cell" style="animation-delay:0.6s" fill="#3ddc84" d="M327 520.0l6 -4V550.0l-6 4Z"/>
+                                <g class="tag">
+                                    <rect x="292" y="586" width="132" height="42" rx="6" fill="#0f141d" stroke="#3ddc84"/>
+                                    <text x="302" y="604">Battery: +2,150 W</text>
+                                    <text class="s" x="302" y="620">Charging, 84% SOC</text>
+                                </g>
+                            </g>
+                            <g class="nd n-in" tabindex="0">
+                                <path d="M423 335 443 344V430L423 420Z" fill="#9aa3b4" />
+                                <path d="M443 344 499 316V400L443 430Z" fill="#e3e7ee" />
+                                <path d="M423 335 480 308 499 316 443 344Z" fill="#fff" />
+                                <path d="M452 390 490 372V392L452 412Z" fill="#171c26" />
+                                <path class="win" stroke="#3ddc84" stroke-width="5" d="M462 398l14-7"/>
+                                <g class="tag">
+                                    <rect x="505" y="300" width="66" height="26" rx="6" fill="#0f141d" stroke="#aab3c5"/>
+                                    <text x="515" y="318">Inverter</text>
+                                </g>
+                            </g>
+                        </g>
+                    </svg>
+                </section>
+
+                <!-- Daily total cards -->
+                <section class="pg side">
+                    <div class="card stat" style="color:#ffb020">
+                        <span>Daily Generation</span>
+                        <svg class="ic" viewBox="0 0 72 68">
+                            <path d="M8 48 36 34 64 48 36 62Z" fill="currentColor" opacity=".3"/>
+                            <circle cx="36" cy="27" r="13" fill="#ffb020"/>
+                            <path stroke="#ffb020" stroke-width="3" d="M36 3v7M36 44v7M12 27h7M53 27h7M19 10l5 5M48 39l5 5M53 10l-5 5M24 39l-5 5"/>
+                        </svg>
+                        <strong>
+                            32.1
+                            <small>kWh</small>
+                        </strong>
+                    </div>
+                    <div class="card stat" style="color:#38bdf8">
+                        <span>Daily Purchase</span>
+                        <svg class="ic" viewBox="0 0 72 68">
+                            <path d="M8 48 36 34 64 48 36 62Z" fill="currentColor" opacity=".3"/>
+                            <path fill="none" stroke="#cfe6ff" stroke-width="4" d="M10 12h10l8 28h24l6-20H24"/>
+                            <circle cx="31" cy="48" r="4" fill="#cfe6ff"/>
+                            <circle cx="50" cy="48" r="4" fill="#cfe6ff"/>
+                        </svg>
+                        <strong>
+                            1.5
+                            <small>kWh</small>
+                        </strong>
+                    </div>
+                    <div class="card stat" style="color:#a982ff">
+                        <span>Daily Feed-in</span>
+                        <svg class="ic" viewBox="0 0 72 68">
+                            <path d="M8 48 36 34 64 48 36 62Z" fill="currentColor" opacity=".3"/>
+                            <path fill="none" stroke="#c4a8ff" stroke-width="3" d="M22 52L36 4l14 48M20 17h32M24 29h24M29 29l17 19M43 29L26 48"/>
+                        </svg>
+                        <strong>
+                            13.8
+                            <small>kWh</small>
+                        </strong>
+                    </div>
+                    <div class="card stat" style="color:#3ddc84">
+                        <span>Battery Charging</span>
+                        <svg class="ic" viewBox="0 0 72 68">
+                            <path d="M8 48 36 34 64 48 36 62Z" fill="currentColor" opacity=".3"/>
+                            <rect x="15" y="18" width="14" height="30" rx="4" fill="#3ddc84" stroke="#0d3b2a"/>
+                            <rect x="30" y="10" width="14" height="30" rx="4" fill="#3ddc84" stroke="#0d3b2a"/>
+                            <rect x="44" y="20" width="14" height="30" rx="4" fill="#3ddc84" stroke="#0d3b2a"/>
+                        </svg>
+                        <strong>
+                            11.6
+                            <small>kWh · used 4.1</small>
+                        </strong>
+                    </div>
+                    <a class="card mini" href="topology.html">
+                        Grid &amp; Storage Topology
+                        <svg viewBox="100 180 750 450">
+                            <use href="#scene"/>
+                        </svg>
+                        <b>3D GRID TOPOLOGY / LIVE VIEW</b>
+                    </a>
+                </section>
+
+                <!-- Chart and its filters -->
+                <section class="pg rep card">
+                    <input type="checkbox" id="f0" checked>
+                    <input type="checkbox" id="f1" checked>
+                    <input type="checkbox" id="f2" checked>
+                    <input type="checkbox" id="f3" checked>
+                    <input type="checkbox" id="f4" checked>
+                    <input type="checkbox" id="f5" checked>
+                    <input type="checkbox" id="f6" checked>
+                    <input type="radio" name="p" id="d" checked>
+                    <input type="radio" name="p" id="w">
+                    <input type="radio" name="p" id="m">
+                    <input type="radio" name="p" id="y">
+                    <div class="top">
+                        <div class="flt">
+                            <label for="f0" style="color:#ffb020">Photovoltaic power</label>
+                            <label for="f1" style="color:#38d6ff">Consumption power</label>
+                            <label for="f2" style="color:#a982ff">Feed-in power</label>
+                            <label for="f3" style="color:#6c8cff">Purchasing power</label>
+                            <label for="f4" style="color:#e6d85c">SoC</label>
+                            <label for="f5" style="color:#3ddc84">Charging power</label>
+                            <label for="f6" style="color:#ff7a90">Discharging power</label>
+                        </div>
+                        <div class="seg">
+                            <label for="d">Day</label>
+                            <label for="w">Week</label>
+                            <label for="m">Month</label>
+                            <label for="y">Year</label>
+                        </div>
+                    </div>
+                    <svg class="ch c-d" viewBox="0 0 780 250">
+                        <text x="4" y="14">kW</text>
+                        <path stroke="#ffffff14" d="M50 220H750"/>
+                        <text x="18" y="224">0</text>
+                        <path stroke="#ffffff14" d="M50 157H750"/>
+                        <text x="18" y="161">2</text>
+                        <path stroke="#ffffff14" d="M50 93H750"/>
+                        <text x="18" y="97">4</text>
+                        <path stroke="#ffffff14" d="M50 30H750"/>
+                        <text x="18" y="34">6</text>
+                        <text x="40" y="242">00</text>
+                        <text x="162" y="242">04</text>
+                        <text x="283" y="242">08</text>
+                        <text x="405" y="242">12</text>
+                        <text x="527" y="242">16</text>
+                        <text x="649" y="242">20</text>
+                        <text x="740" y="242">23</text>
+                        <g class="k4">
+                            <text x="755" y="224">0%</text>
+                            <text x="755" y="129">50%</text>
+                            <text x="755" y="34">100%</text>
+                        </g>
+                        <g class="ser k0" style="color:#ffb020">
+                            <path class="area" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 220 202 220C217 220 217 220 233 220C248 220 248 207 263 207C278 207 278 182 293 182C308 182 308 150 324 150C339 150 339 119 354 119C369 119 369 90 385 90C400 90 400 73 415 73C430 73 430 67 446 67C461 67 461 81 476 81C491 81 491 109 507 109C522 109 522 147 537 147C552 147 552 185 567 185C582 185 582 214 598 214C613 214 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 220 202 220C217 220 217 220 233 220C248 220 248 207 263 207C278 207 278 182 293 182C308 182 308 150 324 150C339 150 339 119 354 119C369 119 369 90 385 90C400 90 400 73 415 73C430 73 430 67 446 67C461 67 461 81 476 81C491 81 491 109 507 109C522 109 522 147 537 147C552 147 552 185 567 185C582 185 582 214 598 214C613 214 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220"/>
+                            <circle class="pt" cx="50" cy="220" r="5">
+                                <title>Photovoltaic power, 00:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="220" r="5">
+                                <title>Photovoltaic power, 01:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="220" r="5">
+                                <title>Photovoltaic power, 02:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="220" r="5">
+                                <title>Photovoltaic power, 03:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="220" r="5">
+                                <title>Photovoltaic power, 04:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="220" r="5">
+                                <title>Photovoltaic power, 05:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="220" r="5">
+                                <title>Photovoltaic power, 06:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="207" r="5">
+                                <title>Photovoltaic power, 07:00: 0.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="182" r="5">
+                                <title>Photovoltaic power, 08:00: 1.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="150" r="5">
+                                <title>Photovoltaic power, 09:00: 2.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="119" r="5">
+                                <title>Photovoltaic power, 10:00: 3.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="90" r="5">
+                                <title>Photovoltaic power, 11:00: 4.1 kW</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="73" r="5">
+                                <title>Photovoltaic power, 12:00: 4.65 kW</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="67" r="5">
+                                <title>Photovoltaic power, 13:00: 4.82 kW</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="81" r="5">
+                                <title>Photovoltaic power, 14:00: 4.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="109" r="5">
+                                <title>Photovoltaic power, 15:00: 3.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="147" r="5">
+                                <title>Photovoltaic power, 16:00: 2.3 kW</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="185" r="5">
+                                <title>Photovoltaic power, 17:00: 1.1 kW</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="214" r="5">
+                                <title>Photovoltaic power, 18:00: 0.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="220" r="5">
+                                <title>Photovoltaic power, 19:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="220" r="5">
+                                <title>Photovoltaic power, 20:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="220" r="5">
+                                <title>Photovoltaic power, 21:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="220" r="5">
+                                <title>Photovoltaic power, 22:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="220" r="5">
+                                <title>Photovoltaic power, 23:00: 0 kW</title>
+                            </circle>
+                        </g>
+                        <g class="ser k1" style="color:#38d6ff">
+                            <path class="area" d="M50 210C65 210 65 210 80 210C95 210 95 212 111 212C126 212 126 212 141 212C156 212 156 212 172 212C187 212 187 209 202 209C217 209 217 201 233 201C248 201 248 195 263 195C278 195 278 201 293 201C308 201 308 206 324 206C339 206 339 207 354 207C369 207 369 206 385 206C400 206 400 201 415 201C430 201 430 173 446 173C461 173 461 206 476 206C491 206 491 207 507 207C522 207 522 204 537 204C552 204 552 198 567 198C582 198 582 198 598 198C613 198 613 193 628 193C643 193 643 207 659 207C674 207 674 204 689 204C704 204 704 209 720 209C735 209 735 210 750 210V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 210C65 210 65 210 80 210C95 210 95 212 111 212C126 212 126 212 141 212C156 212 156 212 172 212C187 212 187 209 202 209C217 209 217 201 233 201C248 201 248 195 263 195C278 195 278 201 293 201C308 201 308 206 324 206C339 206 339 207 354 207C369 207 369 206 385 206C400 206 400 201 415 201C430 201 430 173 446 173C461 173 461 206 476 206C491 206 491 207 507 207C522 207 522 204 537 204C552 204 552 198 567 198C582 198 582 198 598 198C613 198 613 193 628 193C643 193 643 207 659 207C674 207 674 204 689 204C704 204 704 209 720 209C735 209 735 210 750 210"/>
+                            <circle class="pt" cx="50" cy="210" r="5">
+                                <title>Consumption power, 00:00: 0.3 kW</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="210" r="5">
+                                <title>Consumption power, 01:00: 0.3 kW</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="212" r="5">
+                                <title>Consumption power, 02:00: 0.25 kW</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="212" r="5">
+                                <title>Consumption power, 03:00: 0.25 kW</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="212" r="5">
+                                <title>Consumption power, 04:00: 0.25 kW</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="209" r="5">
+                                <title>Consumption power, 05:00: 0.35 kW</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="201" r="5">
+                                <title>Consumption power, 06:00: 0.6 kW</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="195" r="5">
+                                <title>Consumption power, 07:00: 0.78 kW</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="201" r="5">
+                                <title>Consumption power, 08:00: 0.6 kW</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="206" r="5">
+                                <title>Consumption power, 09:00: 0.45 kW</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="207" r="5">
+                                <title>Consumption power, 10:00: 0.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="206" r="5">
+                                <title>Consumption power, 11:00: 0.45 kW</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="201" r="5">
+                                <title>Consumption power, 12:00: 0.6 kW</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="173" r="5">
+                                <title>Consumption power, 13:00: 1.47 kW</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="206" r="5">
+                                <title>Consumption power, 14:00: 0.45 kW</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="207" r="5">
+                                <title>Consumption power, 15:00: 0.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="204" r="5">
+                                <title>Consumption power, 16:00: 0.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="198" r="5">
+                                <title>Consumption power, 17:00: 0.7 kW</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="198" r="5">
+                                <title>Consumption power, 18:00: 0.7 kW</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="193" r="5">
+                                <title>Consumption power, 19:00: 0.85 kW</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="207" r="5">
+                                <title>Consumption power, 20:00: 0.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="204" r="5">
+                                <title>Consumption power, 21:00: 0.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="209" r="5">
+                                <title>Consumption power, 22:00: 0.35 kW</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="210" r="5">
+                                <title>Consumption power, 23:00: 0.3 kW</title>
+                            </circle>
+                        </g>
+                        <g class="ser k2" style="color:#a982ff">
+                            <path class="area" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 220 202 220C217 220 217 220 233 220C248 220 248 220 263 220C278 220 278 214 293 214C308 214 308 196 324 196C339 196 339 182 354 182C369 182 369 168 385 168C400 168 400 161 415 161C430 161 430 182 446 182C461 182 461 133 476 133C491 133 491 141 507 141C522 141 522 172 537 172C552 172 552 214 567 214C582 214 582 220 598 220C613 220 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 220 202 220C217 220 217 220 233 220C248 220 248 220 263 220C278 220 278 214 293 214C308 214 308 196 324 196C339 196 339 182 354 182C369 182 369 168 385 168C400 168 400 161 415 161C430 161 430 182 446 182C461 182 461 133 476 133C491 133 491 141 507 141C522 141 522 172 537 172C552 172 552 214 567 214C582 214 582 220 598 220C613 220 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220"/>
+                            <circle class="pt" cx="50" cy="220" r="5">
+                                <title>Feed-in power, 00:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="220" r="5">
+                                <title>Feed-in power, 01:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="220" r="5">
+                                <title>Feed-in power, 02:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="220" r="5">
+                                <title>Feed-in power, 03:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="220" r="5">
+                                <title>Feed-in power, 04:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="220" r="5">
+                                <title>Feed-in power, 05:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="220" r="5">
+                                <title>Feed-in power, 06:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="220" r="5">
+                                <title>Feed-in power, 07:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="214" r="5">
+                                <title>Feed-in power, 08:00: 0.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="196" r="5">
+                                <title>Feed-in power, 09:00: 0.75 kW</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="182" r="5">
+                                <title>Feed-in power, 10:00: 1.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="168" r="5">
+                                <title>Feed-in power, 11:00: 1.65 kW</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="161" r="5">
+                                <title>Feed-in power, 12:00: 1.85 kW</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="182" r="5">
+                                <title>Feed-in power, 13:00: 1.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="133" r="5">
+                                <title>Feed-in power, 14:00: 2.75 kW</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="141" r="5">
+                                <title>Feed-in power, 15:00: 2.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="172" r="5">
+                                <title>Feed-in power, 16:00: 1.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="214" r="5">
+                                <title>Feed-in power, 17:00: 0.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="220" r="5">
+                                <title>Feed-in power, 18:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="220" r="5">
+                                <title>Feed-in power, 19:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="220" r="5">
+                                <title>Feed-in power, 20:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="220" r="5">
+                                <title>Feed-in power, 21:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="220" r="5">
+                                <title>Feed-in power, 22:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="220" r="5">
+                                <title>Feed-in power, 23:00: 0 kW</title>
+                            </circle>
+                        </g>
+                        <g class="ser k3" style="color:#6c8cff">
+                            <path class="area" d="M50 210C65 210 65 210 80 210C95 210 95 212 111 212C126 212 126 212 141 212C156 212 156 212 172 212C187 212 187 215 202 215C217 215 217 220 233 220C248 220 248 220 263 220C278 220 278 220 293 220C308 220 308 220 324 220C339 220 339 220 354 220C369 220 369 220 385 220C400 220 400 220 415 220C430 220 430 220 446 220C461 220 461 220 476 220C491 220 491 220 507 220C522 220 522 220 537 220C552 220 552 220 567 220C582 220 582 220 598 220C613 220 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 210C65 210 65 210 80 210C95 210 95 212 111 212C126 212 126 212 141 212C156 212 156 212 172 212C187 212 187 215 202 215C217 215 217 220 233 220C248 220 248 220 263 220C278 220 278 220 293 220C308 220 308 220 324 220C339 220 339 220 354 220C369 220 369 220 385 220C400 220 400 220 415 220C430 220 430 220 446 220C461 220 461 220 476 220C491 220 491 220 507 220C522 220 522 220 537 220C552 220 552 220 567 220C582 220 582 220 598 220C613 220 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220"/>
+                            <circle class="pt" cx="50" cy="210" r="5">
+                                <title>Purchasing power, 00:00: 0.3 kW</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="210" r="5">
+                                <title>Purchasing power, 01:00: 0.3 kW</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="212" r="5">
+                                <title>Purchasing power, 02:00: 0.25 kW</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="212" r="5">
+                                <title>Purchasing power, 03:00: 0.25 kW</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="212" r="5">
+                                <title>Purchasing power, 04:00: 0.25 kW</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="215" r="5">
+                                <title>Purchasing power, 05:00: 0.15 kW</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="220" r="5">
+                                <title>Purchasing power, 06:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="220" r="5">
+                                <title>Purchasing power, 07:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="220" r="5">
+                                <title>Purchasing power, 08:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="220" r="5">
+                                <title>Purchasing power, 09:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="220" r="5">
+                                <title>Purchasing power, 10:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="220" r="5">
+                                <title>Purchasing power, 11:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="220" r="5">
+                                <title>Purchasing power, 12:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="220" r="5">
+                                <title>Purchasing power, 13:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="220" r="5">
+                                <title>Purchasing power, 14:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="220" r="5">
+                                <title>Purchasing power, 15:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="220" r="5">
+                                <title>Purchasing power, 16:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="220" r="5">
+                                <title>Purchasing power, 17:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="220" r="5">
+                                <title>Purchasing power, 18:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="220" r="5">
+                                <title>Purchasing power, 19:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="220" r="5">
+                                <title>Purchasing power, 20:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="220" r="5">
+                                <title>Purchasing power, 21:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="220" r="5">
+                                <title>Purchasing power, 22:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="220" r="5">
+                                <title>Purchasing power, 23:00: 0 kW</title>
+                            </circle>
+                        </g>
+                        <g class="ser k4" style="color:#e6d85c">
+                            <path class="ln" pathLength="1" d="M50 157C65 157 65 157 80 157C95 157 95 157 111 157C126 157 126 157 141 157C156 157 156 157 172 157C187 157 187 159 202 159C217 159 217 167 233 167C248 167 248 171 263 171C278 171 278 167 293 167C308 167 308 155 324 155C339 155 339 136 354 136C369 136 369 112 385 112C400 112 400 85 415 85C430 85 430 60 446 60C461 60 461 45 476 45C491 45 491 40 507 40C522 40 522 36 537 36C552 36 552 34 567 34C582 34 582 40 598 40C613 40 613 49 628 49C643 49 643 55 659 55C674 55 674 60 689 60C704 60 704 64 720 64C735 64 735 68 750 68"/>
+                            <circle class="pt" cx="50" cy="157" r="5">
+                                <title>SoC, 00:00: 33 %</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="157" r="5">
+                                <title>SoC, 01:00: 33 %</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="157" r="5">
+                                <title>SoC, 02:00: 33 %</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="157" r="5">
+                                <title>SoC, 03:00: 33 %</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="157" r="5">
+                                <title>SoC, 04:00: 33 %</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="159" r="5">
+                                <title>SoC, 05:00: 32 %</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="167" r="5">
+                                <title>SoC, 06:00: 28 %</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="171" r="5">
+                                <title>SoC, 07:00: 26 %</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="167" r="5">
+                                <title>SoC, 08:00: 28 %</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="155" r="5">
+                                <title>SoC, 09:00: 34 %</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="136" r="5">
+                                <title>SoC, 10:00: 44 %</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="112" r="5">
+                                <title>SoC, 11:00: 57 %</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="85" r="5">
+                                <title>SoC, 12:00: 71 %</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="60" r="5">
+                                <title>SoC, 13:00: 84 %</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="45" r="5">
+                                <title>SoC, 14:00: 92 %</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="40" r="5">
+                                <title>SoC, 15:00: 95 %</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="36" r="5">
+                                <title>SoC, 16:00: 97 %</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="34" r="5">
+                                <title>SoC, 17:00: 98 %</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="40" r="5">
+                                <title>SoC, 18:00: 95 %</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="49" r="5">
+                                <title>SoC, 19:00: 90 %</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="55" r="5">
+                                <title>SoC, 20:00: 87 %</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="60" r="5">
+                                <title>SoC, 21:00: 84 %</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="64" r="5">
+                                <title>SoC, 22:00: 82 %</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="68" r="5">
+                                <title>SoC, 23:00: 80 %</title>
+                            </circle>
+                        </g>
+                        <g class="ser k5" style="color:#3ddc84">
+                            <path class="area" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 220 202 220C217 220 217 220 233 220C248 220 248 220 263 220C278 220 278 207 293 207C308 207 308 188 324 188C339 188 339 169 354 169C369 169 369 157 385 157C400 157 400 150 415 150C430 150 430 152 446 152C461 152 461 182 476 182C491 182 491 201 507 201C522 201 522 210 537 210C552 210 552 214 567 214C582 214 582 220 598 220C613 220 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 220 202 220C217 220 217 220 233 220C248 220 248 220 263 220C278 220 278 207 293 207C308 207 308 188 324 188C339 188 339 169 354 169C369 169 369 157 385 157C400 157 400 150 415 150C430 150 430 152 446 152C461 152 461 182 476 182C491 182 491 201 507 201C522 201 522 210 537 210C552 210 552 214 567 214C582 214 582 220 598 220C613 220 613 220 628 220C643 220 643 220 659 220C674 220 674 220 689 220C704 220 704 220 720 220C735 220 735 220 750 220"/>
+                            <circle class="pt" cx="50" cy="220" r="5">
+                                <title>Charging power, 00:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="220" r="5">
+                                <title>Charging power, 01:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="220" r="5">
+                                <title>Charging power, 02:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="220" r="5">
+                                <title>Charging power, 03:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="220" r="5">
+                                <title>Charging power, 04:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="220" r="5">
+                                <title>Charging power, 05:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="220" r="5">
+                                <title>Charging power, 06:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="220" r="5">
+                                <title>Charging power, 07:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="207" r="5">
+                                <title>Charging power, 08:00: 0.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="188" r="5">
+                                <title>Charging power, 09:00: 1 kW</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="169" r="5">
+                                <title>Charging power, 10:00: 1.6 kW</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="157" r="5">
+                                <title>Charging power, 11:00: 2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="150" r="5">
+                                <title>Charging power, 12:00: 2.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="152" r="5">
+                                <title>Charging power, 13:00: 2.15 kW</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="182" r="5">
+                                <title>Charging power, 14:00: 1.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="201" r="5">
+                                <title>Charging power, 15:00: 0.6 kW</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="210" r="5">
+                                <title>Charging power, 16:00: 0.3 kW</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="214" r="5">
+                                <title>Charging power, 17:00: 0.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="220" r="5">
+                                <title>Charging power, 18:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="220" r="5">
+                                <title>Charging power, 19:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="220" r="5">
+                                <title>Charging power, 20:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="220" r="5">
+                                <title>Charging power, 21:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="220" r="5">
+                                <title>Charging power, 22:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="220" r="5">
+                                <title>Charging power, 23:00: 0 kW</title>
+                            </circle>
+                        </g>
+                        <g class="ser k6" style="color:#ff7a90">
+                            <path class="area" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 214 202 214C217 214 217 201 233 201C248 201 248 208 263 208C278 208 278 220 293 220C308 220 308 220 324 220C339 220 339 220 354 220C369 220 369 220 385 220C400 220 400 220 415 220C430 220 430 220 446 220C461 220 461 220 476 220C491 220 491 220 507 220C522 220 522 220 537 220C552 220 552 220 567 220C582 220 582 204 598 204C613 204 613 193 628 193C643 193 643 207 659 207C674 207 674 204 689 204C704 204 704 209 720 209C735 209 735 210 750 210V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 220C65 220 65 220 80 220C95 220 95 220 111 220C126 220 126 220 141 220C156 220 156 220 172 220C187 220 187 214 202 214C217 214 217 201 233 201C248 201 248 208 263 208C278 208 278 220 293 220C308 220 308 220 324 220C339 220 339 220 354 220C369 220 369 220 385 220C400 220 400 220 415 220C430 220 430 220 446 220C461 220 461 220 476 220C491 220 491 220 507 220C522 220 522 220 537 220C552 220 552 220 567 220C582 220 582 204 598 204C613 204 613 193 628 193C643 193 643 207 659 207C674 207 674 204 689 204C704 204 704 209 720 209C735 209 735 210 750 210"/>
+                            <circle class="pt" cx="50" cy="220" r="5">
+                                <title>Discharging power, 00:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="80" cy="220" r="5">
+                                <title>Discharging power, 01:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="111" cy="220" r="5">
+                                <title>Discharging power, 02:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="141" cy="220" r="5">
+                                <title>Discharging power, 03:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="172" cy="220" r="5">
+                                <title>Discharging power, 04:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="202" cy="214" r="5">
+                                <title>Discharging power, 05:00: 0.2 kW</title>
+                            </circle>
+                            <circle class="pt" cx="233" cy="201" r="5">
+                                <title>Discharging power, 06:00: 0.6 kW</title>
+                            </circle>
+                            <circle class="pt" cx="263" cy="208" r="5">
+                                <title>Discharging power, 07:00: 0.38 kW</title>
+                            </circle>
+                            <circle class="pt" cx="293" cy="220" r="5">
+                                <title>Discharging power, 08:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="324" cy="220" r="5">
+                                <title>Discharging power, 09:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="354" cy="220" r="5">
+                                <title>Discharging power, 10:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="385" cy="220" r="5">
+                                <title>Discharging power, 11:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="415" cy="220" r="5">
+                                <title>Discharging power, 12:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="446" cy="220" r="5">
+                                <title>Discharging power, 13:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="476" cy="220" r="5">
+                                <title>Discharging power, 14:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="507" cy="220" r="5">
+                                <title>Discharging power, 15:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="537" cy="220" r="5">
+                                <title>Discharging power, 16:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="567" cy="220" r="5">
+                                <title>Discharging power, 17:00: 0 kW</title>
+                            </circle>
+                            <circle class="pt" cx="598" cy="204" r="5">
+                                <title>Discharging power, 18:00: 0.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="628" cy="193" r="5">
+                                <title>Discharging power, 19:00: 0.85 kW</title>
+                            </circle>
+                            <circle class="pt" cx="659" cy="207" r="5">
+                                <title>Discharging power, 20:00: 0.4 kW</title>
+                            </circle>
+                            <circle class="pt" cx="689" cy="204" r="5">
+                                <title>Discharging power, 21:00: 0.5 kW</title>
+                            </circle>
+                            <circle class="pt" cx="720" cy="209" r="5">
+                                <title>Discharging power, 22:00: 0.35 kW</title>
+                            </circle>
+                            <circle class="pt" cx="750" cy="210" r="5">
+                                <title>Discharging power, 23:00: 0.3 kW</title>
+                            </circle>
+                        </g>
+                    </svg>
+                    <svg class="ch c-w" viewBox="0 0 780 250">
+                        <text x="4" y="14">kWh</text>
+                        <path stroke="#ffffff14" d="M50 220H750"/>
+                        <text x="18" y="224">0</text>
+                        <path stroke="#ffffff14" d="M50 157H750"/>
+                        <text x="18" y="161">10</text>
+                        <path stroke="#ffffff14" d="M50 93H750"/>
+                        <text x="18" y="97">20</text>
+                        <path stroke="#ffffff14" d="M50 30H750"/>
+                        <text x="18" y="34">30</text>
+                        <text x="40" y="242">Mon</text>
+                        <text x="157" y="242">Tue</text>
+                        <text x="273" y="242">Wed</text>
+                        <text x="390" y="242">Thu</text>
+                        <text x="507" y="242">Fri</text>
+                        <text x="623" y="242">Sat</text>
+                        <text x="740" y="242">Sun</text>
+                        <g class="ser k0" style="color:#ffb020">
+                            <path class="area" d="M50 81C108 81 108 68 167 68C225 68 225 87 283 87C342 87 342 62 400 62C458 62 458 106 517 106C575 106 575 119 633 119C692 119 692 87 750 87V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 81C108 81 108 68 167 68C225 68 225 87 283 87C342 87 342 62 400 62C458 62 458 106 517 106C575 106 575 119 633 119C692 119 692 87 750 87"/>
+                        </g>
+                        <g class="ser k1" style="color:#38d6ff">
+                            <path class="area" d="M50 93C108 93 108 87 167 87C225 87 225 93 283 93C342 93 342 62 400 62C458 62 458 131 517 131C575 131 575 131 633 131C692 131 692 87 750 87V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 93C108 93 108 87 167 87C225 87 225 93 283 93C342 93 342 62 400 62C458 62 458 131 517 131C575 131 575 131 633 131C692 131 692 87 750 87"/>
+                        </g>
+                        <g class="ser k5" style="color:#3ddc84">
+                            <path class="area" d="M50 188C108 188 108 182 167 182C225 182 225 195 283 195C342 195 342 182 400 182C458 182 458 201 517 201C575 201 575 207 633 207C692 207 692 188 750 188V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 188C108 188 108 182 167 182C225 182 225 195 283 195C342 195 342 182 400 182C458 182 458 201 517 201C575 201 575 207 633 207C692 207 692 188 750 188"/>
+                        </g>
+                    </svg>
+                    <svg class="ch c-m" viewBox="0 0 780 250">
+                        <text x="4" y="14">kWh</text>
+                        <path stroke="#ffffff14" d="M50 220H750"/>
+                        <text x="18" y="224">0</text>
+                        <path stroke="#ffffff14" d="M50 157H750"/>
+                        <text x="18" y="161">60</text>
+                        <path stroke="#ffffff14" d="M50 93H750"/>
+                        <text x="18" y="97">120</text>
+                        <path stroke="#ffffff14" d="M50 30H750"/>
+                        <text x="18" y="34">180</text>
+                        <text x="40" y="242">W1</text>
+                        <text x="215" y="242">W2</text>
+                        <text x="390" y="242">W3</text>
+                        <text x="565" y="242">W4</text>
+                        <text x="740" y="242">W5</text>
+                        <g class="ser k0" style="color:#ffb020">
+                            <path class="area" d="M50 62C138 62 138 64 225 64C312 64 312 56 400 56C488 56 488 72 575 72C662 72 662 125 750 125V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 62C138 62 138 64 225 64C312 64 312 56 400 56C488 56 488 72 575 72C662 72 662 125 750 125"/>
+                        </g>
+                        <g class="ser k1" style="color:#38d6ff">
+                            <path class="area" d="M50 78C138 78 138 72 225 72C312 72 312 69 400 69C488 69 488 93 575 93C662 93 662 141 750 141V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 78C138 78 138 72 225 72C312 72 312 69 400 69C488 69 488 93 575 93C662 93 662 141 750 141"/>
+                        </g>
+                        <g class="ser k5" style="color:#3ddc84">
+                            <path class="area" d="M50 186C138 186 138 188 225 188C312 188 312 184 400 184C488 184 488 190 575 190C662 190 662 201 750 201V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 186C138 186 138 188 225 188C312 188 312 184 400 184C488 184 488 190 575 190C662 190 662 201 750 201"/>
+                        </g>
+                    </svg>
+                    <svg class="ch c-y" viewBox="0 0 780 250">
+                        <text x="4" y="14">kWh</text>
+                        <path stroke="#ffffff14" d="M50 220H750"/>
+                        <text x="18" y="224">0</text>
+                        <path stroke="#ffffff14" d="M50 157H750"/>
+                        <text x="18" y="161">300</text>
+                        <path stroke="#ffffff14" d="M50 93H750"/>
+                        <text x="18" y="97">600</text>
+                        <path stroke="#ffffff14" d="M50 30H750"/>
+                        <text x="18" y="34">900</text>
+                        <text x="40" y="242">J</text>
+                        <text x="104" y="242">F</text>
+                        <text x="167" y="242">M</text>
+                        <text x="231" y="242">A</text>
+                        <text x="295" y="242">M</text>
+                        <text x="358" y="242">J</text>
+                        <text x="422" y="242">J</text>
+                        <text x="485" y="242">A</text>
+                        <text x="549" y="242">S</text>
+                        <text x="613" y="242">O</text>
+                        <text x="676" y="242">N</text>
+                        <text x="740" y="242">D</text>
+                        <g class="ser k0" style="color:#ffb020">
+                            <path class="area" d="M50 110C82 110 82 102 114 102C145 102 145 72 177 72C209 72 209 55 241 55C273 55 273 41 305 41C336 41 336 60 368 60C400 60 400 89 432 89C464 89 464 85 495 85C527 85 527 74 559 74C591 74 591 68 623 68C655 68 655 91 686 91C718 91 718 108 750 108V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 110C82 110 82 102 114 102C145 102 145 72 177 72C209 72 209 55 241 55C273 55 273 41 305 41C336 41 336 60 368 60C400 60 400 89 432 89C464 89 464 85 495 85C527 85 527 74 559 74C591 74 591 68 623 68C655 68 655 91 686 91C718 91 718 108 750 108"/>
+                        </g>
+                        <g class="ser k1" style="color:#38d6ff">
+                            <path class="area" d="M50 129C82 129 82 127 114 127C145 127 145 110 177 110C209 110 209 85 241 85C273 85 273 51 305 51C336 51 336 47 368 47C400 47 400 60 432 60C464 60 464 64 495 64C527 64 527 72 559 72C591 72 591 98 623 98C655 98 655 121 686 121C718 121 718 127 750 127V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 129C82 129 82 127 114 127C145 127 145 110 177 110C209 110 209 85 241 85C273 85 273 51 305 51C336 51 336 47 368 47C400 47 400 60 432 60C464 60 464 64 495 64C527 64 527 72 559 72C591 72 591 98 623 98C655 98 655 121 686 121C718 121 718 127 750 127"/>
+                        </g>
+                        <g class="ser k5" style="color:#3ddc84">
+                            <path class="area" d="M50 197C82 197 82 195 114 195C145 195 145 186 177 186C209 186 209 184 241 184C273 184 273 188 305 188C336 188 336 193 368 193C400 193 400 197 432 197C464 197 464 195 495 195C527 195 527 190 559 190C591 190 591 186 623 186C655 186 655 193 686 193C718 193 718 197 750 197V220H50Z"/>
+                            <path class="ln" pathLength="1" d="M50 197C82 197 82 195 114 195C145 195 145 186 177 186C209 186 209 184 241 184C273 184 273 188 305 188C336 188 336 193 368 193C400 193 400 197 432 197C464 197 464 195 495 195C527 195 527 190 559 190C591 190 591 186 623 186C655 186 655 193 686 193C718 193 718 197 750 197"/>
+                        </g>
+                    </svg>
+                    <small>Sample data</small>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>
